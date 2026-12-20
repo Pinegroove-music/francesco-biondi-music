@@ -1,15 +1,9 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { SOCIAL_LINKS } from '../config/site';
 
 const Hero: React.FC = () => {
-  const socialLinks = [
-    { name: "Spotify", slug: "spotify", color: "1DB954", href: "https://open.spotify.com/intl-it/artist/5wkrrI2WhHqfxw1tozdOYt?si=aSRGplY4TVi35YZD_97DZg&nd=1&dlsi=0810a64abd504be7" },
-    { name: "Apple Music", slug: "applemusic", color: "FA243C", href: "https://music.apple.com/it/artist/francesco-biondi/447030642" },
-    { name: "YouTube Music", slug: "youtubemusic", color: "FF0000", href: "https://music.youtube.com/channel/UCvgS_73rQlPnkeHk30cU2GA" },
-    { name: "SoundCloud", slug: "soundcloud", color: "FF3300", href: "https://soundcloud.com/francescobiondi?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" },
-    { name: "Instagram", slug: "instagram", color: "E4405F", href: "https://www.instagram.com/pinegroovemusic/?hl=it" },
-  ];
 
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
@@ -60,13 +54,14 @@ const Hero: React.FC = () => {
         transition={{ duration: 0.8, delay: 1 }}
         className="absolute bottom-10 left-6 md:left-12 z-20 flex items-center space-x-6"
       >
-        {socialLinks.map((link) => (
+        {SOCIAL_LINKS.map((link) => (
           <a 
             key={link.name}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative w-5 h-5 md:w-6 md:h-6 transition-transform duration-300 hover:scale-110"
+            aria-label={link.name}
             title={link.name}
           >
             {/* White version (default) */}
@@ -78,7 +73,8 @@ const Hero: React.FC = () => {
             {/* Colored version (on hover) */}
             <img 
               src={`https://cdn.simpleicons.org/${link.slug}/${link.color}`} 
-              alt={link.name}
+              alt=""
+              aria-hidden="true"
               className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
           </a>

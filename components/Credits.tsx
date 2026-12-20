@@ -1,6 +1,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { SUPABASE_URL, SUPABASE_KEY } from '../config/site';
+
+const POSTER_FALLBACK_SVG =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#18181b"/><text x="50%" y="50%" fill="#71717a" font-family="sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle">Poster Unavailable</text></svg>`
+  );
 
 const Credits: React.FC = () => {
   const [credits, setCredits] = useState<any[]>([]);
@@ -10,9 +17,6 @@ const Credits: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
-
-  const SUPABASE_URL = 'https://dmwssfpytvwvqshgqufb.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_yS5dc2D0k-fXzTfpZ5ZK5Q_DQBpheo2';
 
   // Helper function to extract field values regardless of hyphen or underscore
   const getFieldValue = (obj: any, baseKey: string) => {
@@ -49,7 +53,7 @@ const Credits: React.FC = () => {
         setCredits(data);
       } catch (err) {
         console.error('Error fetching film credits:', err);
-        setError('Si è verificato un errore nel caricamento dei crediti.');
+        setError('An error occurred while loading film credits.');
       } finally {
         setLoading(false);
       }
@@ -128,7 +132,7 @@ const Credits: React.FC = () => {
           </div>
         ) : credits.length === 0 ? (
           <div className="text-center py-20 border border-dashed border-zinc-800">
-            <p className="text-zinc-500 font-cinzel tracking-widest uppercase">Nessun credito trovato.</p>
+            <p className="text-zinc-500 font-cinzel tracking-widest uppercase">No credits found.</p>
           </div>
         ) : (
           <>
@@ -158,7 +162,8 @@ const Credits: React.FC = () => {
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
                         loading="lazy"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = 'https://via.placeholder.com/400x600?text=Poster+Non+Disponibile';
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = POSTER_FALLBACK_SVG;
                         }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
@@ -180,13 +185,13 @@ const Credits: React.FC = () => {
             <div className="mt-12 flex flex-col items-center justify-center space-y-4 pt-8 border-t border-zinc-800/50">
               <p className="text-zinc-500 text-[10px] uppercase tracking-[0.3em] font-medium">Explore full filmography on</p>
               <a 
-                href="https://www.imdb.com/it/name/nm10556240/?ref_=nv_sr_srsg_0_tt_0_nm_8_in_0_q_francesco%2520biondi" 
+                href="https://www.imdb.com/name/nm10556240/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="group transition-transform hover:scale-105"
               >
                 <img 
-                  src="https://pub-704d512baed74c069032320c83ebe2f7.r2.dev/film-credits/IMDB_Logo_2016.svg.png" 
+                  src="https://assets.pinegroove.net/francesco-biondi-music/IMDB_Logo_2016.svg.png" 
                   alt="IMDb Profile" 
                   className="h-10 md:h-12 w-auto grayscale group-hover:grayscale-0 transition-all duration-300"
                 />

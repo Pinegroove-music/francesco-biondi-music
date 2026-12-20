@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Bio from './components/Bio';
+import FeaturedProject from './components/FeaturedProject';
 import ComposerReel from './components/ComposerReel';
 import Credits from './components/Credits';
 import Quote from './components/Quote';
@@ -49,6 +50,7 @@ const App: React.FC = () => {
       <main>
         <Hero />
         <Bio />
+        <FeaturedProject />
         <ComposerReel />
         <Credits />
         <Quote />

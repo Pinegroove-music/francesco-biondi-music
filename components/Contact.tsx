@@ -79,6 +79,7 @@ const Contact: React.FC = () => {
               <input 
                 type="text" 
                 placeholder="Name"
+                aria-label="Name"
                 className="bg-zinc-900 border border-zinc-800 p-4 w-full focus:outline-none focus:border-amber-500 transition-colors text-zinc-100"
                 required
                 value={formData.name}
@@ -87,6 +88,7 @@ const Contact: React.FC = () => {
               <input 
                 type="email" 
                 placeholder="Email"
+                aria-label="Email"
                 className="bg-zinc-900 border border-zinc-800 p-4 w-full focus:outline-none focus:border-amber-500 transition-colors text-zinc-100"
                 required
                 value={formData.email}
@@ -96,6 +98,7 @@ const Contact: React.FC = () => {
             <input 
               type="text" 
               placeholder="Subject"
+              aria-label="Subject"
               className="bg-zinc-900 border border-zinc-800 p-4 w-full focus:outline-none focus:border-amber-500 transition-colors text-zinc-100"
               required
               value={formData.subject}
@@ -103,6 +106,7 @@ const Contact: React.FC = () => {
             />
             <textarea 
               placeholder="Your Message"
+              aria-label="Your Message"
               rows={5}
               className="bg-zinc-900 border border-zinc-800 p-4 w-full focus:outline-none focus:border-amber-500 transition-colors text-zinc-100 resize-none"
               required

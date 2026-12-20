@@ -1,74 +1,77 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth cc--darkmode">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Francesco Biondi - Music composer, songwriter and producer</title>
-    <meta name="description" content="Francesco Biondi is a highly accomplished composer, songwriter, and producer based in Rome, Italy. With almost 15 years of experience creating music for a wide range of projects, including films, TV shows, commercials, video games, and documentaries.">
-    <link rel="icon" type="image/svg+xml" href="https://pub-2da555791ab446dd9afa8c2352f4f9ea.r2.dev/media/favicon-francesco-biondi-music.svg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- CookieConsent v3 CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css">
-    <!-- CookieConsent v3 JS - Spostato qui con defer -->
-    <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js"></script>
-    
-    <style>
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: #09090b;
-        color: #f4f4f5;
-      }
-      .font-cinzel {
-        font-family: 'Cinzel', serif;
-      }
-      .font-handwritten {
-        font-family: 'Caveat', cursive;
-      }
-      /* Utility to hide scrollbar but keep functionality */
-      .no-scrollbar::-webkit-scrollbar {
-        display: none;
-      }
-      .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-      }
+    <meta
+      name="description"
+      content="Francesco Biondi is a highly accomplished composer, songwriter, and producer based in Rome, Italy. With almost 15 years of experience creating music for a wide range of projects, including films, TV shows, commercials, video games, and documentaries."
+    />
 
-      /* Custom CookieConsent Styling to match the theme */
-      :root {
-        --cc-bg: #18181b; /* zinc-900 */
-        --cc-text: #f4f4f5; /* zinc-100 */
-        --cc-btn-primary-bg: #f59e0b; /* amber-500 */
-        --cc-btn-primary-text: #09090b; /* zinc-950 */
-        --cc-btn-primary-hover-bg: #fbbf24; /* amber-400 */
-        --cc-btn-secondary-bg: #27272a; /* zinc-800 */
-        --cc-btn-secondary-text: #f4f4f5;
-        --cc-btn-secondary-hover-bg: #3f3f46;
-        --cc-toggle-on-bg: #f59e0b;
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Francesco Biondi - Music composer, songwriter and producer" />
+    <meta
+      property="og:description"
+      content="Composer, songwriter, and producer based in Rome, Italy. Original music for films, TV shows, commercials, video games, and documentaries."
+    />
+    <meta property="og:image" content="https://assets.pinegroove.net/francesco-biondi-wallpaper.webp" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Francesco Biondi - Music composer, songwriter and producer" />
+    <meta
+      name="twitter:description"
+      content="Composer, songwriter, and producer based in Rome, Italy. Original music for films, TV shows, commercials, video games, and documentaries."
+    />
+    <meta name="twitter:image" content="https://assets.pinegroove.net/francesco-biondi-wallpaper.webp" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://assets.pinegroove.net/francesco-biondi-music/favicon-francesco-biondi-music.svg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&family=Caveat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CookieConsent v3 CSS & JS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js"
+    ></script>
+
+    <!-- Structured Data (SEO VideoObject) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "Behind the Scenes of My New Album \"Fancy Free Orchestra\" - Francesco Biondi",
+        "description": "Behind the scenes of Francesco Biondi's new album \"Fancy Free Orchestra\" (published by Telecinesound and released exclusively via APM Music): creative process, musical influences, orchestration techniques, and recording a live string section inspired by 1950s & 1960s Easy Listening and Vintage Light Comedy.",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/XGPzXqVCHdg/maxresdefault.jpg",
+          "https://i.ytimg.com/vi/XGPzXqVCHdg/hqdefault.jpg"
+        ],
+        "uploadDate": "2026-12-01T00:00:00+01:00",
+        "contentUrl": "https://youtu.be/XGPzXqVCHdg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/XGPzXqVCHdg",
+        "author": {
+          "@type": "Person",
+          "name": "Francesco Biondi"
+        }
       }
-      #cc-main .cm {
-        border: 1px solid #27272a;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "framer-motion": "https://esm.sh/framer-motion@^11.11.11"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+    </script>
+  </head>
   <body>
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

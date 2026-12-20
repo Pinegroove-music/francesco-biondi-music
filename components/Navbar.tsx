@@ -16,6 +16,7 @@ const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Bio', href: '#bio' },
+    { name: 'Latest Work', href: '#featured' },
     { name: 'Composer Reel', href: '#reel' },
     { name: 'Credits', href: '#credits' },
     { name: 'Licensing', href: '#licensing' },
@@ -26,18 +27,18 @@ const Navbar: React.FC = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       scrolled ? 'bg-zinc-950/80 backdrop-blur-md py-4 border-b border-zinc-800/50' : 'bg-transparent py-6'
     }`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <a href="#" className="font-cinzel text-xl md:text-2xl font-bold tracking-[0.2em] text-amber-500">
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center gap-4">
+        <a href="#" className="font-cinzel text-lg lg:text-2xl font-bold tracking-[0.2em] text-amber-500 whitespace-nowrap">
           FRANCESCO BIONDI
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-8">
+        <div className="hidden md:flex items-center space-x-5 lg:space-x-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-xs uppercase tracking-widest font-medium text-zinc-400 hover:text-amber-500 transition-colors duration-300"
+              className="text-xs uppercase tracking-widest font-medium text-zinc-400 hover:text-amber-500 transition-colors duration-300 whitespace-nowrap"
             >
               {link.name}
             </a>
@@ -46,8 +47,11 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Toggle */}
         <button 
+          type="button"
           className="md:hidden text-zinc-100 focus:outline-none"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>

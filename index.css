@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+
+/* Utility to hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom CookieConsent v3 Styling to match the dark amber theme */
+#cc-main {
+  --cc-bg: #18181b; /* zinc-900 */
+  --cc-primary-color: #f4f4f5; /* zinc-100 */
+  --cc-secondary-color: #a1a1aa; /* zinc-400 */
+  --cc-btn-primary-bg: #f59e0b; /* amber-500 */
+  --cc-btn-primary-color: #09090b; /* zinc-950 */
+  --cc-btn-primary-border-color: #f59e0b;
+  --cc-btn-primary-hover-bg: #fbbf24; /* amber-400 */
+  --cc-btn-primary-hover-color: #09090b;
+  --cc-btn-primary-hover-border-color: #fbbf24;
+  --cc-btn-secondary-bg: #27272a; /* zinc-800 */
+  --cc-btn-secondary-color: #f4f4f5;
+  --cc-btn-secondary-border-color: #3f3f46;
+  --cc-btn-secondary-hover-bg: #3f3f46;
+  --cc-btn-secondary-hover-color: #ffffff;
+  --cc-cookie-category-block-bg: #27272a;
+  --cc-cookie-category-block-border: #3f3f46;
+  --cc-cookie-category-block-hover-bg: #3f3f46;
+  --cc-cookie-category-block-hover-border: #52525b;
+  --cc-separator-border-color: #27272a;
+  --cc-toggle-on-bg: #f59e0b;
+  --cc-toggle-readonly-bg: #3f3f46;
+  --cc-toggle-readonly-knob-bg: #a1a1aa;
+}
+
+#cc-main .cm,
+#cc-main .pm {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}

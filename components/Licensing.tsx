@@ -1,11 +1,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { ShieldCheck, Music, Globe } from 'lucide-react';
+import { SUPABASE_URL, SUPABASE_KEY } from '../config/site';
 
 interface LicenseeLogo {
   id: string | number;
   logoUrl: string;
   url: string | null;
+  name: string;
 }
 
 const Licensing: React.FC = () => {
@@ -15,9 +17,6 @@ const Licensing: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
-
-  const SUPABASE_URL = 'https://dmwssfpytvwvqshgqufb.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_yS5dc2D0k-fXzTfpZ5ZK5Q_DQBpheo2';
 
   const getFieldValue = (obj: any, baseKey: string) => {
     return obj[baseKey] || obj[baseKey.replace('-', '_')] || '';
@@ -38,11 +37,19 @@ const Licensing: React.FC = () => {
         
         if (response.ok) {
           const data = await response.json();
-          const formattedData = data.map((item: any, index: number) => ({
-            id: item.id || index,
-            logoUrl: getFieldValue(item, 'licensing-logo-url'),
-            url: getFieldValue(item, 'licensing-url')
-          }));
+          const formattedData = data.map((item: any, index: number) => {
+            const logoUrl = getFieldValue(item, 'licensing-logo-url');
+            const url = getFieldValue(item, 'licensing-url');
+            const fallbackName = logoUrl
+              ? logoUrl.split('/').pop()?.replace(/\.[^.]+$/, '') || 'Licensing Partner'
+              : 'Licensing Partner';
+            return {
+              id: item.id || index,
+              logoUrl,
+              url,
+              name: item.name || item.title || fallbackName,
+            };
+          });
           setLogos(formattedData);
         }
       } catch (err) {
@@ -130,7 +137,7 @@ const Licensing: React.FC = () => {
                     const content = (
                       <img 
                         src={logo.logoUrl} 
-                        alt="Licensing Platform" 
+                        alt={logo.name} 
                         className="h-16 md:h-24 w-auto min-w-[120px] object-contain opacity-80 hover:opacity-100 transition-all duration-500 pointer-events-none select-none drop-shadow-lg"
                       />
                     );

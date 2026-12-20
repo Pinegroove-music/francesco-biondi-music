@@ -8,10 +8,9 @@ declare global {
 
 const CookieConsentComponent = () => {
   useEffect(() => {
-    let interval: any;
-    
+    let interval: ReturnType<typeof setInterval> | undefined;
+
     const initCookieConsent = () => {
-      // Evitiamo la doppia inizializzazione controllando una classe di stato sulla root
       if (window.CookieConsent && !document.documentElement.classList.contains('cc--setup')) {
         if (interval) clearInterval(interval);
 
@@ -21,62 +20,55 @@ const CookieConsentComponent = () => {
               layout: 'box',
               position: 'bottom right',
               equalWeightButtons: true,
-              flipButtons: false
+              flipButtons: false,
             },
-            settingsModal: {
+            preferencesModal: {
               layout: 'box',
               position: 'right',
               equalWeightButtons: true,
-              flipButtons: false
-            }
+              flipButtons: false,
+            },
           },
           categories: {
             necessary: {
-              readOnly: true
+              readOnly: true,
             },
-            analytics: {}
           },
           language: {
             default: 'en',
             translations: {
               en: {
                 consentModal: {
-                  title: 'Hello listener!',
-                  description: 'I use cookies to ensure the basic functionalities of the website and to enhance your experience. You can choose to accept all or manage your preferences.',
-                  acceptAllBtn: 'Accept all',
-                  acceptNecessaryBtn: 'Reject all',
-                  showSettingsBtn: 'Settings',
-                  footer: '<a href="#privacy" class="cc-link">Privacy Policy</a>'
+                  title: 'Privacy & Cookies',
+                  description:
+                    'This portfolio does not collect personal tracking data. Essential cookies and embedded players (Vimeo, Spotify) may be used to display audio and video content.',
+                  acceptAllBtn: 'Got it',
+                  footer: '<a href="#privacy" class="cc-link">Privacy Policy</a>',
                 },
-                settingsModal: {
-                  title: 'Cookie Preferences',
-                  acceptAllBtn: 'Accept all',
-                  acceptNecessaryBtn: 'Reject all',
-                  saveSettBtn: 'Save settings',
+                preferencesModal: {
+                  title: 'Cookie Notice',
+                  acceptAllBtn: 'Got it',
+                  savePreferencesBtn: 'Save preferences',
                   closeIconLabel: 'Close',
                   sections: [
                     {
                       title: 'Cookie usage',
-                      description: 'I use cookies to ensure the basic functionalities of the website and to enhance your online experience.'
+                      description:
+                        'This website does not use profiling or advertising cookies. For more details, please read the <a href="#privacy" class="cc-link">Privacy Policy</a>.',
                     },
                     {
                       title: 'Strictly necessary cookies',
-                      description: 'These cookies are essential for the proper functioning of the website.',
-                      linkedCategory: 'necessary'
+                      description:
+                        'These cookies are essential for the proper functioning of the website and cannot be disabled.',
+                      linkedCategory: 'necessary',
                     },
-                    {
-                      title: 'Performance and Analytics cookies',
-                      description: 'These cookies allow me to understand how visitors interact with the site and improve the content.',
-                      linkedCategory: 'analytics'
-                    }
-                  ]
-                }
-              }
-            }
-          }
+                  ],
+                },
+              },
+            },
+          },
         });
-        
-        // Segniamo che il setup è avvenuto con successo
+
         document.documentElement.classList.add('cc--setup');
       }
     };
@@ -89,7 +81,7 @@ const CookieConsentComponent = () => {
         attempts++;
         if (window.CookieConsent || attempts > 50) {
           initCookieConsent();
-          clearInterval(interval);
+          if (interval) clearInterval(interval);
         }
       }, 100);
     }
