@@ -55,9 +55,11 @@ interface Album {
   cover_url: string | null;
   description: string | null;
   apm_url: string | null;
+  pinegroove_url: string | null;
   telecinesound_url: string | null;
   spotify_url: string | null;
   apple_music_url: string | null;
+  youtube_music_url: string | null;
   amazon_music_url: string | null;
   deezer_url: string | null;
   tidal_url: string | null;
@@ -69,9 +71,11 @@ interface PlatformConfig {
   key: keyof Pick<
     Album,
     | 'apm_url'
+    | 'pinegroove_url'
     | 'telecinesound_url'
     | 'spotify_url'
     | 'apple_music_url'
+    | 'youtube_music_url'
     | 'amazon_music_url'
     | 'deezer_url'
     | 'tidal_url'
@@ -93,6 +97,13 @@ const STREAMING_PLATFORMS: PlatformConfig[] = [
     monogram: 'APM',
   },
   {
+    key: 'pinegroove_url',
+    label: 'Pinegroove',
+    cta: 'License Music',
+    iconUrl: 'https://media.pinegroove.net/media/logo-pinegroove.svg',
+    accentBg: 'bg-amber-500/15 border-amber-500/30',
+  },
+  {
     key: 'telecinesound_url',
     label: 'Telecinesound',
     cta: 'Open Catalog',
@@ -112,6 +123,13 @@ const STREAMING_PLATFORMS: PlatformConfig[] = [
     cta: 'Play',
     iconUrl: 'https://cdn.simpleicons.org/applemusic/FA243C',
     accentBg: 'bg-[#FA243C]/10 border-[#FA243C]/25',
+  },
+  {
+    key: 'youtube_music_url',
+    label: 'YouTube Music',
+    cta: 'Play',
+    iconUrl: 'https://cdn.simpleicons.org/youtubemusic/FF0000',
+    accentBg: 'bg-[#FF0000]/10 border-[#FF0000]/25',
   },
   {
     key: 'amazon_music_url',
