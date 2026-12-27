@@ -8,7 +8,7 @@ import ComposerReel from './components/ComposerReel';
 import Credits from './components/Credits';
 import Quote from './components/Quote';
 import CinematicVideo from './components/CinematicVideo';
-import SpotifyPlaylist from './components/SpotifyPlaylist';
+import Discography from './components/Discography';
 import Licensing from './components/Licensing';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -55,7 +55,7 @@ const App: React.FC = () => {
         <Credits />
         <Quote />
         <CinematicVideo />
-        <SpotifyPlaylist />
+        <Discography />
         <Licensing />
         <Contact />
       </main>
